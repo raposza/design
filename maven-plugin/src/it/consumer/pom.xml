@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Copyright (c) 2026 bentzn
+  SPDX-License-Identifier: Apache-2.0
+  Author Claude/bentzn
+  Generated 2026-09-25T09:00:00Z
+
+  A consumer, as small as one can be, for maven-plugin/test.sh. It is COPIED
+  into a temporary directory and run there, so no build output lands in the
+  tree. The plugin version and the SVG come in as -Draposza.plugin.version
+  and -Dsvg.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.raposza.design.it</groupId>
+    <artifactId>consumer</artifactId>
+    <version>1</version>
+    <packaging>pom</packaging>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>com.raposza.design</groupId>
+                <artifactId>raposza-design-maven-plugin</artifactId>
+                <version>${raposza.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>logo</id>
+                        <goals>
+                            <goal>export-png</goal>
+                        </goals>
+                        <configuration>
+                            <source>${svg}</source>
+                            <target>${project.build.outputDirectory}/logo.png</target>
+                            <size>256</size>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>

@@ -1,0 +1,53 @@
+<!-- Copyright (c) 2026 bentzn -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Security
+
+Author Claude/bentzn
+Generated 2026-09-25T09:20:00Z
+
+Reviewed 2026-09-26 for 0.4.0
+
+## What is published
+
+Two artefacts under `com.raposza.design`:
+
+* **`raposza-design`** - a jar of static resources and two classes. It opens
+  no socket, listens on no port and reads nothing outside its
+  own jar. `Tokens` parses `tokens.css` from its own classpath at class load.
+  `UiFonts` reads the font files from its own classpath and registers them
+  with the JVM's graphics environment; the JDK's `Font.createFont` may copy
+  each one to a temporary file while reading it. No runtime dependencies.
+* **`raposza-design-maven-plugin`** - runs at BUILD time, inside the
+  consumer's Maven. It reads the SVG and any font files the consumer's POM
+  names, and writes the one PNG the POM names, through a temporary file
+  beside it. It is not part of any
+  consumer's runtime or shipped artefact.
+
+## The web files
+
+`tokens.css`, `fonts.css`, the fonts and the logo are static files. A
+component that ships the jar serves them from its own classpath under
+`/raposza/`; what serves them, and with what access control, is the
+component's. Nothing in them loads from another host.
+
+The fonts are the upstream releases, unmodified: Inter 4.1 and Hack v3.003.
+
+## The exporter's trust boundary
+
+**THE SVG IS TRUSTED INPUT.** It is the consumer's own source file, rendered
+by Apache Batik 1.19. Do not point the exporter at an SVG from a source you
+would not run code from.
+
+What is limited:
+
+* the XML parser loads no external DTD and resolves no external entity;
+* Batik's transcoder does not run `onload` scripts - its default, not
+  changed here;
+* a reference from the SVG to another resource - an image, a font - is
+  subject to Batik's default external-resource policy, not a policy of this
+  plugin.
+
+## Reporting a vulnerability
+
+Privately, through the repository's security advisories:
+https://github.com/raposza/design/security/advisories/new
