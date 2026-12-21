@@ -8,6 +8,14 @@ Generated 2026-12-21T20:17:45Z
 `raposza-design` and `raposza-design-maven-plugin` are released together, at
 the same version.
 
+## 0.6.1 - 2026-12-21
+
+* On Maven Central, as is every version from here on, with sources, javadoc
+  and signatures.
+* The web half is a jar, `raposza-design-0.6.1-web.jar`, classifier `web`, in
+  place of 0.6.0's zip. It holds the same files.
+* The tokens, the fonts, the guideline and the exporter are those of 0.6.0.
+
 ## 0.6.0 - 2026-12-21
 
 * New token `--rz-page-width` (1120px), `Tokens.N_PAGE_WIDTH`: a web page is

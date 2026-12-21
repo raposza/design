@@ -4,7 +4,7 @@
 # Author Claude/bentzn
 # Generated 2026-09-24T08:00:00Z
 # Updated 2026-12-09T10:44:32Z - the exporter first: the package's own build calls it
-# Updated 2026-12-21T20:17:20Z - the entries of the web zip
+# Updated 2026-12-21T21:19:46Z - the entries of the web jar
 #
 # The one-command all-green check, and the install. Same shape as Raposza
 # OIDC's test.sh: a green build does not prove the tests ran, so the surefire
@@ -48,11 +48,10 @@ if [ "$cnt_run" -eq 0 ]; then
 fi
 echo "ran: raposza-design - $cnt_run executed, $cnt_skip skipped"
 
-# the web zip: what a page takes is in it, every font fonts.css names, both
+# the web jar: what a page takes is in it, every font fonts.css names, both
 # licences, and no TTF
-bash web-zip.sh
 ver=$(sed -n 's:^    <version>\(.*\)</version>$:\1:p' pom.xml | head -1)
-lst_entry=$(jar --list --file "target/raposza-design-$ver-web.zip")
+lst_entry=$(jar --list --file "target/raposza-design-$ver-web.jar")
 lst_font=$(sed -n 's/.*url("\(fonts\/[^"]*\)").*/\1/p' target/classes/META-INF/resources/raposza/fonts.css)
 if [ -z "$lst_font" ]; then
     echo "FAIL: fonts.css names no font"
@@ -61,13 +60,13 @@ fi
 for name in tokens.css fonts.css logo/raposza_main.svg favicon/favicon.svg favicon/favicon.ico \
         favicon/apple-touch-icon.png fonts/LICENSE-Inter.txt fonts/LICENSE-Hack.md $lst_font; do
     if ! printf '%s\n' "$lst_entry" | grep -qxF "raposza/$name"; then
-        echo "FAIL: the web zip holds no raposza/$name"
+        echo "FAIL: the web jar holds no raposza/$name"
         exit 1
     fi
 done
 if printf '%s\n' "$lst_entry" | grep -q '\.ttf$'; then
-    echo "FAIL: the web zip holds a TTF"
+    echo "FAIL: the web jar holds a TTF"
     exit 1
 fi
-echo "web zip: $(printf '%s\n' "$lst_entry" | grep -vc '/$') files checked"
+echo "web jar: $(printf '%s\n' "$lst_entry" | grep -vc '/$') files checked"
 echo "test: OK"

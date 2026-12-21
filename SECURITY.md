@@ -5,9 +5,11 @@
 Author Claude/bentzn
 Generated 2026-09-25T09:20:00Z
 
-Reviewed 2026-12-21 for 0.6.0
+Reviewed 2026-12-21 for 0.6.1
 
 Release class: D - see [Publishing security classes](https://github.com/raposza/raposza#publishing-security-classes)
+
+Reviewed 2026-12-21 for 0.6.0
 
 Reviewed 2026-12-09 for 0.5.0
 
@@ -26,7 +28,7 @@ Two artefacts under `com.raposza.design`:
   From 0.5.0 it also carries the favicon - `favicon.svg`, and
   `favicon.ico` and `apple-touch-icon.png` rendered from SVG when the jar is
   built - as static files under `META-INF/resources/raposza/favicon/`.
-  From 0.6.0 the same version also has `raposza-design-<version>-web.zip`,
+  From 0.6.1 the same version also has `raposza-design-<version>-web.jar`,
   classifier `web`: the static web files alone, without the classes and the
   TTF fonts. It holds nothing that executes.
 * **`raposza-design-maven-plugin`** - runs at BUILD time, inside the
@@ -60,6 +62,17 @@ What is limited:
 * a reference from the SVG to another resource - an image, a font - is
   subject to Batik's default external-resource policy, not a policy of this
   plugin.
+
+## How a release is built
+
+Before a release every dependency and plugin, the signing plugin included, is
+listed with its hash, checked against advisories and approved. The release on
+`github.com/raposza/design` starts `.github/workflows/deploy.yml`: every action
+pinned by commit, one Maven checked against Apache's SHA-512, the tag held
+equal to the version of both POMs, the tests, then a signed upload of both
+artefacts to the Maven Central portal. The job waits for the maintainer's
+approval before it sees a secret, and the uploads wait in the portal until he
+publishes them.
 
 ## Reporting a vulnerability
 

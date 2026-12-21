@@ -6,7 +6,7 @@ Author Claude/bentzn
 Generated 2026-09-24T08:00:00Z
 Updated 2026-12-09T11:02:25Z - the favicon; the exporter's goal export-ico
 Updated 2026-12-09T13:15:46Z - four lines: Skills added
-Updated 2026-12-21T20:44:43Z - the web zip; Raposza Verify added; where each version is found
+Updated 2026-12-21T21:19:46Z - Raposza Verify added; where each version is found; the web jar
 
 The one design package for Raposza Tech, Raposza Net, Raposza Business,
 Raposza Skills and Raposza Verify:
@@ -21,10 +21,11 @@ are used, in Swing and on the web.
 
 ## Where to get it
 
-Maven Central has 0.4.0 of the jar and of the exporter. Later versions are not
-on Central: build them from this repository at the release's tag. `./build.sh`
-installs both artefacts into the local Maven repository and leaves the web zip
-in `target/`. It needs a JDK 21 or later and Maven 3.9.
+Maven Central, group `com.raposza.design`: `raposza-design`, the jar, and
+`raposza-design-maven-plugin`, the exporter, always at the same version.
+Central has 0.4.0 and every version from 0.6.1 on; 0.5.0 and 0.6.0 are not
+there. To build one yourself, `./build.sh` installs both into the local Maven
+repository. It needs a JDK 21 or later and Maven 3.9.
 
 ## What is in the jar
 
@@ -53,23 +54,21 @@ UiFonts.install();
 FlatLaf.setPreferredFontFamily(UiFonts.STR_FAMILY_UI);
 ```
 
-## The web zip
+## The web jar
 
-`raposza-design-<version>-web.zip`, beside the jar under the classifier `web`,
-is the web half alone, for a site that is not Java: one directory `raposza/`
+`raposza-design-<version>-web.jar`, beside the jar under the classifier `web`,
+is the web half alone, for a site that is not Java - a jar is a zip, and
+`unzip` opens it: one directory `raposza/`
 with `tokens.css`, `fonts.css`, `fonts/` (the WOFF2 files and the licences, no
 TTF), `logo/` and `favicon/`. A site takes it at BUILD time, pinned by version
 and checksum, and serves its own copy.
-
-Where a Maven repository holds it:
 
 ```xml
 <dependency>
     <groupId>com.raposza.design</groupId>
     <artifactId>raposza-design</artifactId>
-    <version>0.6.0</version>
+    <version>0.6.1</version>
     <classifier>web</classifier>
-    <type>zip</type>
 </dependency>
 ```
 
@@ -133,7 +132,7 @@ size is rendered as above and stored as a PNG image inside the ICO:
 ## Build
 
 ```
-./test.sh                                  # install, prove the tests ran, check the web zip
+./test.sh                                  # install, prove the tests ran, check the web jar
 ```
 
 ## Licences
