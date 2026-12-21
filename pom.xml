@@ -7,10 +7,19 @@
   Updated 2026-09-25T09:20:00Z - 0.4.0 for Maven Central: url, scm, developer,
   the release profile, every plugin and JUnit at the newest release the
   operator read from Central on 2026-09-25
+  Updated 2026-12-09T10:44:32Z - 0.5.0-SNAPSHOT
+  Updated 2026-12-09T10:51:09Z - the favicon: favicon.ico and
+  apple-touch-icon.png rendered at build time by the exporter at this
+  version, built and installed before this POM - build.sh, test.sh
+  Updated 2026-12-09T13:15:46Z - four lines: Skills added
+  Updated 2026-12-09T16:26:52Z - 0.5.0, released to maven-repo.bentzn.com
+  Updated 2026-12-16T13:35:40Z - 0.6.0, his word: the web page's width
+  Updated 2026-12-21T20:24:47Z - maven-clean-plugin pinned; the fixed
+  plexus-utils forced into the clean and resources plugins, CVE-2025-67030
 
-  Raposza Design - the one design package for Tech, Net and Business: the
-  tokens, the Inter and Hack fonts, the main logo. GUIDELINE.md says how they
-  are used.
+  Raposza Design - the one design package for Tech, Net, Business and Skills:
+  the tokens, the Inter and Hack fonts, the main logo, the favicon.
+  GUIDELINE.md says how they are used.
 
   NO DEPENDENCIES AT RUNTIME. A consumer takes a jar of resources and two small
   classes; it does not inherit a look and feel or a web framework from here.
@@ -28,10 +37,10 @@
 
     <groupId>com.raposza.design</groupId>
     <artifactId>raposza-design</artifactId>
-    <version>0.4.0</version>
+    <version>0.6.0</version>
     <packaging>jar</packaging>
     <name>Raposza Design</name>
-    <description>The Raposza design package: tokens, the Inter and Hack fonts, the main logo.</description>
+    <description>The Raposza design package: tokens, the Inter and Hack fonts, the main logo, the favicon.</description>
     <url>https://github.com/raposza/design</url>
     <inceptionYear>2026</inceptionYear>
 
@@ -77,6 +86,10 @@
         <maven.surefire.version>3.6.0</maven.surefire.version>
         <maven.jar.version>3.5.1</maven.jar.version>
         <maven.resources.version>3.5.0</maven.resources.version>
+        <maven.clean.version>3.5.0</maven.clean.version>
+        <!-- the fixed release of each line: 4.x for clean, 3.x for resources -->
+        <plexus.utils.version>4.0.3</plexus.utils.version>
+        <plexus.utils.v3.version>3.6.1</plexus.utils.v3.version>
         <maven.install.version>3.2.0</maven.install.version>
         <maven.source.version>3.4.0</maven.source.version>
         <maven.javadoc.version>3.12.0</maven.javadoc.version>
@@ -97,8 +110,27 @@
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-clean-plugin</artifactId>
+                <version>${maven.clean.version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.codehaus.plexus</groupId>
+                        <artifactId>plexus-utils</artifactId>
+                        <version>${plexus.utils.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
                 <version>${maven.resources.version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.codehaus.plexus</groupId>
+                        <artifactId>plexus-utils</artifactId>
+                        <version>${plexus.utils.v3.version}</version>
+                    </dependency>
+                </dependencies>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -125,6 +157,46 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-install-plugin</artifactId>
                 <version>${maven.install.version}</version>
+            </plugin>
+            <!--
+              THE FAVICON. favicon.svg is a resource and is copied as it is;
+              the ICO and the Apple touch icon are rendered from SVG here, at
+              generate-resources, beside it - decision 4: no PNG is
+              committed. The touch icon's source, src/main/svg, is not a
+              resource and does not enter the jar.
+            -->
+            <plugin>
+                <groupId>com.raposza.design</groupId>
+                <artifactId>raposza-design-maven-plugin</artifactId>
+                <version>${project.version}</version>
+                <executions>
+                    <execution>
+                        <id>favicon-ico</id>
+                        <goals>
+                            <goal>export-ico</goal>
+                        </goals>
+                        <configuration>
+                            <source>${project.basedir}/src/main/resources/META-INF/resources/raposza/favicon/favicon.svg</source>
+                            <target>${project.build.outputDirectory}/META-INF/resources/raposza/favicon/favicon.ico</target>
+                            <sizes>
+                                <size>16</size>
+                                <size>32</size>
+                                <size>48</size>
+                            </sizes>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>apple-touch-icon</id>
+                        <goals>
+                            <goal>export-png</goal>
+                        </goals>
+                        <configuration>
+                            <source>${project.basedir}/src/main/svg/apple-touch-icon.svg</source>
+                            <target>${project.build.outputDirectory}/META-INF/resources/raposza/favicon/apple-touch-icon.png</target>
+                            <size>180</size>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

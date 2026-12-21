@@ -4,6 +4,7 @@
   SPDX-License-Identifier: Apache-2.0
   Author Claude/bentzn
   Generated 2026-09-25T09:00:00Z
+  Updated 2026-12-09T10:44:32Z - the goal export-ico beside export-png
 
   A consumer, as small as one can be, for maven-plugin/test.sh. It is COPIED
   into a temporary directory and run there, so no build output lands in the
@@ -36,6 +37,20 @@
                             <source>${svg}</source>
                             <target>${project.build.outputDirectory}/logo.png</target>
                             <size>256</size>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>favicon</id>
+                        <goals>
+                            <goal>export-ico</goal>
+                        </goals>
+                        <configuration>
+                            <source>${svg}</source>
+                            <target>${project.build.outputDirectory}/favicon.ico</target>
+                            <sizes>
+                                <size>16</size>
+                                <size>32</size>
+                            </sizes>
                         </configuration>
                     </execution>
                 </executions>

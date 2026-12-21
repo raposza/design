@@ -3,6 +3,10 @@
  * SPDX-License-Identifier: Apache-2.0
  * Author Claude/bentzn
  * Generated 2026-09-24T08:00:00Z
+ * Updated 2026-12-09T13:15:46Z - four lines: Skills added
+ * Updated 2026-12-16T13:31:27Z - --rz-page-width: a web page's centred column
+ * Updated 2026-12-21T20:16:18Z - --rz-font-size-web: a web page's body text;
+ *         --rz-tab-height, --rz-tab-underline: underlined tabs
  *
  * Raposza design tokens - THE ONE SOURCE. The Java constants in
  * com.raposza.design.Tokens are READ from this file at class load, not
@@ -13,7 +17,7 @@
  * scales them, a browser does not need to.
  */
 :root {
-    /* Colour - one accent for Tech, Net and Business */
+    /* Colour - one accent for every product and line */
     --rz-accent: #2563EB;
     --rz-accent-dark: #7AA2F7;
 
@@ -39,6 +43,7 @@
     --rz-font-sans: "Inter", system-ui, sans-serif;
     --rz-font-mono: "Hack", ui-monospace, monospace;
     --rz-font-size: 13px;
+    --rz-font-size-web: 14px;
     --rz-font-size-small: 12px;
     --rz-font-size-large: 15px;
     --rz-font-size-title: 18px;
@@ -50,6 +55,13 @@
     --rz-pad-page: 22px;
     --rz-row-height: 34px;
     --rz-row-height-compact: 24px;
+
+    /* Tabs - underlined, web and Swing alike */
+    --rz-tab-height: 34px;
+    --rz-tab-underline: 2px;
+
+    /* Layout - a web page's content is one centred column, no wider than this */
+    --rz-page-width: 1120px;
 
     /* Shape */
     --rz-arc: 10px;

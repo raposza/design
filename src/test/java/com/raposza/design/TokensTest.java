@@ -37,10 +37,14 @@ class TokensTest {
     @Test
     void lengthsAreUnscaledPixels() {
         assertEquals(13, Tokens.N_FONT_SIZE);
+        assertEquals(14, Tokens.N_FONT_SIZE_WEB);
         assertEquals(12, Tokens.N_GAP);
         assertEquals(16, Tokens.N_PAD_CARD);
         assertEquals(22, Tokens.N_PAD_PAGE);
         assertEquals(34, Tokens.N_ROW_HEIGHT);
+        assertEquals(1120, Tokens.N_PAGE_WIDTH);
+        assertEquals(34, Tokens.N_TAB_HEIGHT);
+        assertEquals(2, Tokens.N_TAB_UNDERLINE);
     }
 
 

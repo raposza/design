@@ -4,6 +4,9 @@
 
 Author Claude/bentzn
 Generated 2026-09-25T09:10:00Z
+Updated 2026-12-09T11:02:25Z - section 6: the favicon
+Updated 2026-12-16T13:32:08Z - section 3: a web page is one centred column of limited width
+Updated 2026-12-21T20:16:18Z - section 3: body text on the web, tabs, no colours of a product's own; section 6: interface icons
 
 The visual contract for every Raposza user interface - the Swing
 applications, the standalone web components and the Raposza website. The
@@ -84,6 +87,11 @@ Colour:
 | `--rz-border` | `COL_BORDER` | borders and separators |
 | `--rz-code-bg` | `COL_CODE_BG` | behind monospaced blocks |
 
+**NO PRODUCT KEEPS COLOURS OF ITS OWN.** Every colour an application or a page
+paints is one of these tokens. The Workbench's own colours are retired in
+favour of them. A colour that is missing is added here, for every product, not
+in the product.
+
 **The stopped grey and the lamp grey are not interchangeable.** A chip carries
 white text and needs a fill dark enough to read it; a lamp is a filled dot with
 no text, and at the chip's value it reads as merely dark rather than off. Chips
@@ -96,10 +104,18 @@ a per-component colour.
 
 Type: `--rz-font-sans` (Inter) for applications and web pages,
 `--rz-font-mono` (Hack) for monospace; sizes `--rz-font-size`,
-`--rz-font-size-small`, `--rz-font-size-large`, `--rz-font-size-title`.
+`--rz-font-size-web`, `--rz-font-size-small`, `--rz-font-size-large`,
+`--rz-font-size-title`.
+
+**BODY TEXT IS 14 PX ON THE WEB AND 13 PX IN SWING.** A web page sets
+`font-size: var(--rz-font-size-web)` on its `body`. `--rz-font-size` is
+Swing's, before FlatLaf's scale; a web page does not use it for body text.
 
 Spacing - the rhythm is `--rz-gap-small`, `--rz-gap`, `--rz-pad-card`,
-`--rz-pad-page`; rows `--rz-row-height`, `--rz-row-height-compact`.
+`--rz-pad-page`; rows `--rz-row-height`, `--rz-row-height-compact`; tabs
+`--rz-tab-height`, `--rz-tab-underline`.
+
+Layout: `--rz-page-width`, the most a web page's column of content is wide.
 
 Shape: `--rz-arc`, `--rz-arc-text`, `--rz-arc-card`, `--rz-arc-check`,
 `--rz-arc-progress`.
@@ -120,6 +136,12 @@ Set before the look and feel instance exists:
 | `Component.arrowType` | `chevron` |
 | `ScrollBar.width` | 12 |
 | `ScrollBar.thumbArc` | 999 |
+| `TabbedPane.tabType` | `underlined` |
+| `TabbedPane.tabHeight` | `Tokens.N_TAB_HEIGHT` |
+| `TabbedPane.tabSelectionHeight` | `Tokens.N_TAB_UNDERLINE` |
+| `TabbedPane.underlineColor` | `Tokens.COL_ACCENT` |
+| `TabbedPane.contentSeparatorHeight` | 1 |
+| `TabbedPane.showTabSeparators` | `false` |
 
 ### Geometry
 
@@ -128,6 +150,7 @@ In unscaled pixels:
 | Element | Value |
 | --- | --- |
 | Page padding | `--rz-pad-page` on all four sides |
+| Web page | one column, centred, at most `--rz-page-width` wide, the page padding around it |
 | Card | padding `--rz-pad-card`, arc `--rz-arc-card`, 1 px border in `--rz-border` |
 | Chip - pill | arc 999, padding 3 vertical, 10 horizontal |
 | Chip - square mark | arc `--rz-arc`, padding 8, fixed 34 x 34 |
@@ -139,6 +162,40 @@ In unscaled pixels:
 
 Tables: no vertical lines, zero intercell spacing, sorter on, header
 reordering off.
+
+**A WEB PAGE IS ONE CENTRED COLUMN OF LIMITED WIDTH.** Its content is never
+wider than `--rz-page-width` and sits in the middle of the window, the page
+padding around it; the background fills the window. A page takes:
+
+```css
+body { margin: 0 auto; max-width: var(--rz-page-width); padding: var(--rz-pad-page); }
+```
+
+This is a rule for the web. A Swing window is as wide as its user makes it.
+
+### Tabs
+
+**ONE KIND OF TAB, UNDERLINED, ON THE WEB AND IN SWING.** Segmented buttons
+are not used as tabs.
+
+* A tab is `--rz-tab-height` high.
+* There are no separators between tabs.
+* A 1 px line in `--rz-border` runs under the whole strip.
+* The selected tab has a line of `--rz-tab-underline` in `--rz-accent` under
+  it and its text in `--rz-fg`; the others have their text in
+  `--rz-fg-muted`. On a dark theme the line is `--rz-accent-dark`.
+
+Swing takes this through the `TabbedPane` keys above. A web page takes:
+
+```css
+[role="tablist"] { display: flex; border-bottom: 1px solid var(--rz-border); }
+[role="tab"] {
+    height: var(--rz-tab-height); padding: 0 var(--rz-gap); margin-bottom: -1px;
+    border: 0; border-bottom: var(--rz-tab-underline) solid transparent;
+    background: none; font: inherit; color: var(--rz-fg-muted);
+}
+[role="tab"][aria-selected="true"] { border-bottom-color: var(--rz-accent); color: var(--rz-fg); }
+```
 
 **A control whose ON position nobody wants is not a control.** An option that
 nobody would ever switch on is removed, not defaulted to off; a value that has
@@ -246,3 +303,51 @@ declares the same name in `StartupWMClass`. Setting it reflectively needs
 `--add-opens java.desktop/sun.awt.X11=ALL-UNNAMED` on the launcher line;
 without it the window is grouped under a generic Java entry, which is not an
 error worth printing.
+
+### Interface icons
+
+The icons on buttons, menus, tabs and tables. Product icons, the main logo and
+the favicon keep their own artwork and are not under these rules.
+
+| Rule | Value |
+| --- | --- |
+| Grid | 24 x 24, `viewBox="0 0 24 24"` |
+| Margin | 2 px on all four sides: the drawing stays within 20 x 20 |
+| Stroke | 2 px, round caps, round joins |
+| Fill | none |
+| Colour | one, `currentColor` - the text colour of what the icon stands beside |
+| Shown at | 16, 20, 24 or 32 px, no other size |
+| File name | `icon_<name>.svg`, lowercase, words joined by `_`: `icon_arrow_left.svg` |
+
+```xml
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+```
+
+**The name says what is drawn, not where it is used:** `icon_trash.svg`, not
+`icon_delete_user.svg`. An icon with no text beside it has a tooltip in Swing
+and an `aria-label` on the web.
+
+### The favicon
+
+**ONE FAVICON FOR EVERY RAPOSZA SITE AND WEB COMPONENT**, the fox on the blue
+tile, in the jar under `META-INF/resources/raposza/favicon/`:
+
+| File | What | Made |
+| --- | --- | --- |
+| `favicon.svg` | the tab icon, rounded tile, transparent corners | committed |
+| `favicon.ico` | 16, 32 and 48 px, for browsers and crawlers that ask for `/favicon.ico` | at build time, from `favicon.svg` |
+| `apple-touch-icon.png` | 180 px, a full square with no transparency - iOS rounds it and shows a transparent corner black | at build time, from `src/main/svg/apple-touch-icon.svg` |
+
+A page takes, in its `<head>`:
+
+```html
+<link rel="icon" href="/raposza/favicon/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/raposza/favicon/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/raposza/favicon/apple-touch-icon.png">
+```
+
+**EVERY SITE ALSO ANSWERS `/favicon.ico` AT ITS ROOT** with the same
+`favicon.ico`, because a browser or crawler that has no page in front of it
+asks for exactly that path. How a site does it is its own: a copy taken at
+build time, or a location in its web server.

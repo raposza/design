@@ -26,6 +26,9 @@ import java.util.regex.Pattern;
  *
  * Author Claude/bentzn
  * Generated 2026-09-24T08:00:00Z
+ * Updated 2026-12-09T13:15:46Z - four lines: Skills added
+ * Updated 2026-12-16T13:31:27Z - N_PAGE_WIDTH
+ * Updated 2026-12-21T20:16:18Z - N_FONT_SIZE_WEB, N_TAB_HEIGHT, N_TAB_UNDERLINE
  */
 public final class Tokens {
 
@@ -36,7 +39,7 @@ public final class Tokens {
 
     private static final Map<String, String> MAP_TOKEN = mapLoad();
 
-    /** The one accent, all three lines. */
+    /** The one accent, every product and line. */
     public static final Color COL_ACCENT = col("--rz-accent");
 
     /** The accent on a dark theme. */
@@ -81,7 +84,11 @@ public final class Tokens {
     /** Behind code and other monospaced blocks. */
     public static final Color COL_CODE_BG = col("--rz-code-bg");
 
+    /** Body text in Swing. */
     public static final int N_FONT_SIZE = px("--rz-font-size");
+
+    /** Body text on a web page. */
+    public static final int N_FONT_SIZE_WEB = px("--rz-font-size-web");
 
     public static final int N_FONT_SIZE_SMALL = px("--rz-font-size-small");
 
@@ -100,6 +107,15 @@ public final class Tokens {
     public static final int N_ROW_HEIGHT = px("--rz-row-height");
 
     public static final int N_ROW_HEIGHT_COMPACT = px("--rz-row-height-compact");
+
+    /** The height of a tab. */
+    public static final int N_TAB_HEIGHT = px("--rz-tab-height");
+
+    /** The thickness of the accent line under the selected tab. */
+    public static final int N_TAB_UNDERLINE = px("--rz-tab-underline");
+
+    /** The most a web page's centred column of content is wide. */
+    public static final int N_PAGE_WIDTH = px("--rz-page-width");
 
     public static final int N_ARC = px("--rz-arc");
 

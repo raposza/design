@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # Author Claude/bentzn
 # Generated 2026-09-25T09:00:00Z
+# Updated 2026-12-09T10:44:32Z - the consumer build also writes an ICO of two images
 #
 # The plugin's all-green check, and its install. Called by ../test.sh.
 #
@@ -10,7 +11,7 @@
 #   1. the unit tests, and the EXECUTED count must be non-zero;
 #   2. a real consumer build, in a temporary directory, renders the main logo
 #      through the INSTALLED plugin - bound to generate-resources, no manual
-#      step - and the file it writes is a PNG;
+#      step - and the files it writes are a PNG and an ICO of two images;
 #   3. the same consumer given a text in a family that does not exist must
 #      FAIL, and the failure must name the file and the family.
 set -eu
@@ -51,6 +52,16 @@ if [ "$sig" != "89504e470d0a1a0a" ]; then
     echo "FAIL: $png is not a PNG - signature $sig"
     exit 1
 fi
+ico="$dir_it/target/classes/favicon.ico"
+if [ ! -s "$ico" ]; then
+    echo "FAIL: the consumer build wrote no $ico"
+    exit 1
+fi
+head_ico=$(head -c 6 "$ico" | od -An -tx1 | tr -d ' \n')
+if [ "$head_ico" != "000001000200" ]; then
+    echo "FAIL: $ico is not an ICO of two images - header $head_ico"
+    exit 1
+fi
 
 printf '%s' '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><text x="0" y="40" style="font-family:RaposzaNoSuchFamily">A</text></svg>' > "$dir_it/nofont.svg"
 set +e
@@ -68,4 +79,4 @@ if ! printf '%s' "$out" | grep -q 'nofont.svg.*RaposzaNoSuchFamily'; then
 fi
 
 echo "ran: raposza-design-maven-plugin $ver - $cnt_run executed, $cnt_skip skipped;" \
-     "consumer build wrote a PNG; a missing family failed it by name"
+     "consumer build wrote a PNG and an ICO; a missing family failed it by name"

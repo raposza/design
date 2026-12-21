@@ -7,8 +7,14 @@
   Updated 2026-09-25T09:20:00Z - 0.4.0 for Maven Central: url, scm, developer,
   the release profile, every plugin and JUnit at the newest release the
   operator read from Central on 2026-09-25
+  Updated 2026-12-09T10:44:32Z - 0.5.0-SNAPSHOT, the goal export-ico
+  Updated 2026-12-09T16:26:52Z - 0.5.0, released to maven-repo.bentzn.com
+  Updated 2026-12-16T13:35:40Z - 0.6.0, his word, beside the package
+  Updated 2026-12-21T20:24:47Z - maven-clean-plugin pinned; the fixed
+  plexus-utils forced into the clean and resources plugins, CVE-2025-67030
 
-  Raposza Design Maven plugin - the SVG to PNG step every product build calls.
+  Raposza Design Maven plugin - the SVG to PNG and ICO step every product
+  build calls.
   A SEPARATE ARTEFACT from raposza-design on purpose: a plugin's own
   dependencies never enter the consumer's dependency tree, so Batik reaches
   neither a consumer's runtime nor its shaded jar, and raposza-design keeps
@@ -29,10 +35,10 @@
 
     <groupId>com.raposza.design</groupId>
     <artifactId>raposza-design-maven-plugin</artifactId>
-    <version>0.4.0</version>
+    <version>0.6.0</version>
     <packaging>maven-plugin</packaging>
     <name>Raposza Design Maven Plugin</name>
-    <description>Renders SVG to PNG at build time for the Raposza products.</description>
+    <description>Renders SVG to PNG and ICO at build time for the Raposza products.</description>
     <url>https://github.com/raposza/design</url>
     <inceptionYear>2026</inceptionYear>
 
@@ -71,6 +77,10 @@
         <maven.surefire.version>3.6.0</maven.surefire.version>
         <maven.jar.version>3.5.1</maven.jar.version>
         <maven.resources.version>3.5.0</maven.resources.version>
+        <maven.clean.version>3.5.0</maven.clean.version>
+        <!-- the fixed release of each line: 4.x for clean, 3.x for resources -->
+        <plexus.utils.version>4.0.3</plexus.utils.version>
+        <plexus.utils.v3.version>3.6.1</plexus.utils.v3.version>
         <maven.install.version>3.2.0</maven.install.version>
         <maven.source.version>3.4.0</maven.source.version>
         <maven.javadoc.version>3.12.0</maven.javadoc.version>
@@ -123,8 +133,27 @@
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-clean-plugin</artifactId>
+                <version>${maven.clean.version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.codehaus.plexus</groupId>
+                        <artifactId>plexus-utils</artifactId>
+                        <version>${plexus.utils.version}</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-resources-plugin</artifactId>
                 <version>${maven.resources.version}</version>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.codehaus.plexus</groupId>
+                        <artifactId>plexus-utils</artifactId>
+                        <version>${plexus.utils.v3.version}</version>
+                    </dependency>
+                </dependencies>
             </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>

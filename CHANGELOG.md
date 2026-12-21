@@ -1,0 +1,38 @@
+<!-- Copyright (c) 2026 bentzn -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Changelog
+
+Author Claude/bentzn
+Generated 2026-12-21T20:17:45Z
+
+`raposza-design` and `raposza-design-maven-plugin` are released together, at
+the same version.
+
+## 0.6.0 - 2026-12-21
+
+* New token `--rz-page-width` (1120px), `Tokens.N_PAGE_WIDTH`: a web page is
+  one centred column of limited width.
+* New token `--rz-font-size-web` (14px), `Tokens.N_FONT_SIZE_WEB`: the body
+  text of a web page. Swing keeps 13 px.
+* Tabs are underlined everywhere, on the web and in Swing: new tokens
+  `--rz-tab-height` (34px) and `--rz-tab-underline` (2px),
+  `Tokens.N_TAB_HEIGHT` and `Tokens.N_TAB_UNDERLINE`.
+* `GUIDELINE.md` sets the interface icon rules: 24 px grid, 2 px round stroke,
+  one colour, shown at 16, 20, 24 or 32 px, `icon_<name>.svg`.
+* No product keeps colours of its own: the Workbench's are retired in favour
+  of the tokens.
+* New artefact `raposza-design-0.6.0-web.zip`, classifier `web`: the web half
+  alone, for a site that takes no jar.
+* The source is on GitHub again: https://github.com/raposza/design.
+* The exporter renders as before; its build takes a fixed `plexus-utils`.
+
+## 0.5.0 - 2026-12-09
+
+* The favicon for every site: `favicon.svg`, with `favicon.ico` and
+  `apple-touch-icon.png` rendered at build time.
+* The exporter's goal `export-ico`: one ICO from one SVG.
+
+## 0.4.0 - 2026-09-26
+
+* First release: the tokens, the Inter and Hack fonts, the main logo, the
+  guideline, and the exporter with the goal `export-png`.

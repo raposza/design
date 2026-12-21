@@ -44,6 +44,7 @@ import org.apache.maven.plugins.annotations.Parameter;
  *
  * Author Claude/bentzn
  * Generated 2026-09-25T09:00:00Z
+ * Updated 2026-12-09T10:44:32Z - the font registration shared with {@link ExportIcoMojo}
  */
 @Mojo(name = "export-png", defaultPhase = LifecyclePhase.GENERATE_RESOURCES)
 public class ExportPngMojo extends AbstractMojo {
@@ -67,18 +68,7 @@ public class ExportPngMojo extends AbstractMojo {
 
     @Override
     public void execute() throws MojoExecutionException, MojoFailureException {
-        if (fonts != null && !fonts.isEmpty()) {
-            List<Path> lstFont = new ArrayList<>();
-            for (File fileFont : fonts) {
-                lstFont.add(fileFont.toPath());
-            }
-            try {
-                SvgPng.registerFonts(lstFont);
-            }
-            catch (IOException | FontFormatException e) {
-                throw new MojoExecutionException("a font in <fonts> could not be loaded: " + e.getMessage(), e);
-            }
-        }
+        registerFonts(fonts);
         try {
             SvgPng.Result res = SvgPng.export(source.toPath(), target.toPath(), size);
             for (String strWarning : res.lstWarning()) {
@@ -89,6 +79,28 @@ public class ExportPngMojo extends AbstractMojo {
         }
         catch (ExportException e) {
             throw new MojoFailureException(e.getMessage(), e);
+        }
+    }
+
+
+    /**
+     * registers the fonts of a {@code <fonts>} parameter
+     *
+     * @param fonts the files, or null when the parameter is left out
+     * @throws MojoExecutionException when a file cannot be loaded as a font
+     */
+    static void registerFonts(List<File> fonts) throws MojoExecutionException {
+        if (fonts == null || fonts.isEmpty())
+            return;
+        List<Path> lstFont = new ArrayList<>();
+        for (File fileFont : fonts) {
+            lstFont.add(fileFont.toPath());
+        }
+        try {
+            SvgPng.registerFonts(lstFont);
+        }
+        catch (IOException | FontFormatException e) {
+            throw new MojoExecutionException("a font in <fonts> could not be loaded: " + e.getMessage(), e);
         }
     }
 

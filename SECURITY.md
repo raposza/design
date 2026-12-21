@@ -5,6 +5,12 @@
 Author Claude/bentzn
 Generated 2026-09-25T09:20:00Z
 
+Reviewed 2026-12-21 for 0.6.0
+
+Release class: D - see [Publishing security classes](https://github.com/raposza/raposza#publishing-security-classes)
+
+Reviewed 2026-12-09 for 0.5.0
+
 Reviewed 2026-09-26 for 0.4.0
 
 ## What is published
@@ -17,11 +23,19 @@ Two artefacts under `com.raposza.design`:
   `UiFonts` reads the font files from its own classpath and registers them
   with the JVM's graphics environment; the JDK's `Font.createFont` may copy
   each one to a temporary file while reading it. No runtime dependencies.
+  From 0.5.0 it also carries the favicon - `favicon.svg`, and
+  `favicon.ico` and `apple-touch-icon.png` rendered from SVG when the jar is
+  built - as static files under `META-INF/resources/raposza/favicon/`.
+  From 0.6.0 the same version also has `raposza-design-<version>-web.zip`,
+  classifier `web`: the static web files alone, without the classes and the
+  TTF fonts. It holds nothing that executes.
 * **`raposza-design-maven-plugin`** - runs at BUILD time, inside the
   consumer's Maven. It reads the SVG and any font files the consumer's POM
-  names, and writes the one PNG the POM names, through a temporary file
-  beside it. It is not part of any
-  consumer's runtime or shipped artefact.
+  names, and writes the one file each execution names - a PNG with
+  `export-png`, an ICO with `export-ico` - through a temporary file beside
+  it. `export-ico` first renders each size as a PNG into a temporary
+  directory of the JVM's temporary-file location, and removes it afterwards.
+  It is not part of any consumer's runtime or shipped artefact.
 
 ## The web files
 
