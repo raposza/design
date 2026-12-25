@@ -81,7 +81,7 @@ public final class SvgIco {
                 lstPng.add(Files.readAllBytes(pathPng));
             }
             write(pathIco, arrIco(lstChecked, lstPng));
-            return new SvgPng.Result(cntStripped, List.copyOf(setWarning));
+            return new SvgPng.Result(cntStripped, new ArrayList<>(setWarning));
         }
         catch (IOException e) {
             throw new ExportException(pathSvg + ": ICO not written - " + e.getMessage(), e);
@@ -158,8 +158,11 @@ public final class SvgIco {
 
     private static void write(Path pathIco, byte[] arrIco) throws IOException {
         Path pathAbs = pathIco.toAbsolutePath();
+        Path dirTarget = pathAbs.getParent();
+        if (dirTarget == null)
+            throw new IOException("the target is not a file - " + pathIco);
         Path pathTmp = pathAbs.resolveSibling(pathAbs.getFileName() + ".tmp");
-        Files.createDirectories(pathAbs.getParent());
+        Files.createDirectories(dirTarget);
         try {
             Files.write(pathTmp, arrIco);
             Files.move(pathTmp, pathAbs, StandardCopyOption.REPLACE_EXISTING);

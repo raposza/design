@@ -92,6 +92,11 @@ public final class SvgPng {
      * @param lstWarning Batik's warnings, in the order it gave them
      */
     public record Result(int cntStripped, List<String> lstWarning) {
+
+        public Result {
+            lstWarning = List.copyOf(lstWarning);
+        }
+
     }
 
 
@@ -167,9 +172,12 @@ public final class SvgPng {
         input.setURI(pathSvg.toUri().toString());
 
         Path pathAbs = pathPng.toAbsolutePath();
+        Path dirTarget = pathAbs.getParent();
+        if (dirTarget == null)
+            throw new ExportException(pathSvg + ": the target is not a file - " + pathPng);
         Path pathTmp = pathAbs.resolveSibling(pathAbs.getFileName() + ".tmp");
         try {
-            Files.createDirectories(pathAbs.getParent());
+            Files.createDirectories(dirTarget);
             try (OutputStream out = Files.newOutputStream(pathTmp)) {
                 trc.transcode(input, new TranscoderOutput(out));
             }
@@ -184,7 +192,7 @@ public final class SvgPng {
             }
             throw new ExportException(pathSvg + ": render failed - " + e.getMessage(), e);
         }
-        return new Result(cntStripped, List.copyOf(lstWarning));
+        return new Result(cntStripped, lstWarning);
     }
 
 

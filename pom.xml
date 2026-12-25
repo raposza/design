@@ -20,12 +20,17 @@
   the sources, javadoc and publishing plugins in the ordinary build, with the
   dependencies raposza-runtime 0.10.0 forces into them; the web half as an
   attached jar, classifier web
+  Updated 2026-12-24T15:47:47Z - the licence of modern-normalize
+  Updated 2026-12-24T16:01:34Z - SpotBugs
+  Updated 2026-12-24T16:03:43Z - 0.7.0
+  Updated 2026-12-25T06:39:21Z - the neutral design is part of this artefact
 
   Raposza Design - the one design package for Tech, Net, Business and Skills:
   the tokens, the Inter and Hack fonts, the main logo, the favicon.
-  GUIDELINE.md says how they are used.
+  GUIDELINE.md says how they are used. Beside it, below neutral/, an unbranded
+  design with tokens and a font of its own: GUIDELINE_NEUTRAL.md.
 
-  NO DEPENDENCIES AT RUNTIME. A consumer takes a jar of resources and two small
+  NO DEPENDENCIES AT RUNTIME. A consumer takes a jar of resources and four small
   classes; it does not inherit a look and feel or a web framework from here.
 
   THE WEB HALF sits under META-INF/resources/raposza/, which a Spring Boot
@@ -41,10 +46,10 @@
 
     <groupId>com.raposza.design</groupId>
     <artifactId>raposza-design</artifactId>
-    <version>0.6.1</version>
+    <version>0.7.0</version>
     <packaging>jar</packaging>
     <name>Raposza Design</name>
-    <description>The Raposza design package: tokens, the Inter and Hack fonts, the main logo, the favicon.</description>
+    <description>The Raposza design package: tokens, the Inter and Hack fonts, the main logo, the favicon - and a neutral design beside it.</description>
     <url>https://github.com/raposza/design</url>
     <inceptionYear>2026</inceptionYear>
 
@@ -62,6 +67,16 @@
         <license>
             <name>MIT License and Bitstream Vera License - the Hack fonts</name>
             <url>https://github.com/source-foundry/Hack/blob/v3.003/LICENSE.md</url>
+            <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>Bitstream Vera License - the Bitstream Vera Sans Mono fonts of the neutral design</name>
+            <url>https://download.gnome.org/sources/ttf-bitstream-vera/</url>
+            <distribution>repo</distribution>
+        </license>
+        <license>
+            <name>MIT License - modern-normalize.css</name>
+            <url>https://github.com/sindresorhus/modern-normalize</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
@@ -99,6 +114,7 @@
         <maven.javadoc.version>3.12.0</maven.javadoc.version>
         <maven.gpg.version>3.2.8</maven.gpg.version>
         <central.publishing.version>0.11.0</central.publishing.version>
+        <spotbugs.maven.version>4.10.5.0</spotbugs.maven.version>
     </properties>
 
     <dependencies>
@@ -159,8 +175,9 @@
                 <executions>
                     <!-- THE WEB HALF ALONE, classifier web, for a site that is
                          not Java: raposza/ with the styles, the WOFF2 fonts,
-                         the logo and the favicon. No TTF: only Swing reads
-                         those. A jar is a zip, so no further plugin. -->
+                         the logo, the favicon and neutral/. Not the TTF
+                         files of Inter and Hack: only Swing reads those. A
+                         jar is a zip, so no further plugin. -->
                     <execution>
                         <id>web</id>
                         <goals>
@@ -170,7 +187,7 @@
                             <classifier>web</classifier>
                             <classesDirectory>${project.build.outputDirectory}/META-INF/resources</classesDirectory>
                             <excludes>
-                                <exclude>**/*.ttf</exclude>
+                                <exclude>raposza/fonts/*.ttf</exclude>
                             </excludes>
                             <archive>
                                 <addMavenDescriptor>false</addMavenDescriptor>
@@ -183,6 +200,30 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-install-plugin</artifactId>
                 <version>${maven.install.version}</version>
+            </plugin>
+            <!-- STATIC ANALYSIS of the built code. It fails the build on any
+                 finding at the default threshold and binds to verify, so the
+                 gates and ./test.sh run it. Nothing is excluded. snappy 0.5
+                 over 0.4: GHSA-8wh2-6qhj-h7j9. -->
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>${spotbugs.maven.version}</version>
+                <executions>
+                    <execution>
+                        <id>spotbugs-check</id>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.iq80.snappy</groupId>
+                        <artifactId>snappy</artifactId>
+                        <version>0.5</version>
+                    </dependency>
+                </dependencies>
             </plugin>
             <!-- WHAT CENTRAL REQUIRES beside every jar: a sources jar and a
                  javadoc jar. In the ordinary build, so the gates and
@@ -276,7 +317,7 @@
                     <dependency>
                         <groupId>org.apache.httpcomponents.client5</groupId>
                         <artifactId>httpclient5</artifactId>
-                        <version>5.6.3</version>
+                        <version>5.6.4</version>
                     </dependency>
                     <dependency>
                         <groupId>org.apache.httpcomponents.core5</groupId>

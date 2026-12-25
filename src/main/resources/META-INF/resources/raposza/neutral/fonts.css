@@ -1,0 +1,43 @@
+/*
+ * Copyright (c) 2026 bentzn
+ * SPDX-License-Identifier: Apache-2.0
+ * Author Claude/bentzn
+ * Generated 2026-12-24T15:49:55Z
+ *
+ * The @font-face rules for Bitstream Vera Sans Mono, version 1.10, the TTF
+ * files as released: fonts/LICENSE-BitstreamVera.txt. The URLs are relative to
+ * this file, so it works wherever the directory is served from.
+ *
+ * Arial has no rule here: it is the system's own.
+ */
+@font-face {
+    font-family: "Bitstream Vera Sans Mono";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/VeraMono.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Bitstream Vera Sans Mono";
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/VeraMoBd.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Bitstream Vera Sans Mono";
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/VeraMoIt.ttf") format("truetype");
+}
+
+@font-face {
+    font-family: "Bitstream Vera Sans Mono";
+    font-style: italic;
+    font-weight: 700;
+    font-display: swap;
+    src: url("fonts/VeraMoBI.ttf") format("truetype");
+}

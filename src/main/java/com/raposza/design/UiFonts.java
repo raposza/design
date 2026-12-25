@@ -48,6 +48,9 @@ public final class UiFonts {
             "Inter-Bold.ttf", "Inter-BoldItalic.ttf",
             "Hack-Regular.ttf", "Hack-Italic.ttf", "Hack-Bold.ttf", "Hack-BoldItalic.ttf");
 
+    /** a lock of its own: nobody outside can hold it */
+    private static final Object OBJ_LOCK = new Object();
+
     private static List<Font> lstInstalled;
 
 
@@ -62,18 +65,20 @@ public final class UiFonts {
      * @throws IllegalStateException if a face is missing or unreadable - the
      *         jar is broken, which is not a condition to paper over
      */
-    public static synchronized List<Font> install() {
-        if (lstInstalled != null)
+    public static List<Font> install() {
+        synchronized (OBJ_LOCK) {
+            if (lstInstalled != null)
+                return lstInstalled;
+            GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
+            List<Font> lst = new ArrayList<>();
+            for (String strFace : LST_FACE) {
+                Font font = fontRead(strFace);
+                env.registerFont(font);
+                lst.add(font);
+            }
+            lstInstalled = Collections.unmodifiableList(lst);
             return lstInstalled;
-        GraphicsEnvironment env = GraphicsEnvironment.getLocalGraphicsEnvironment();
-        List<Font> lst = new ArrayList<>();
-        for (String strFace : LST_FACE) {
-            Font font = fontRead(strFace);
-            env.registerFont(font);
-            lst.add(font);
         }
-        lstInstalled = Collections.unmodifiableList(lst);
-        return lstInstalled;
     }
 
 

@@ -1,0 +1,79 @@
+/*
+ * Copyright (c) 2026 bentzn
+ * SPDX-License-Identifier: Apache-2.0
+ * Author Claude/bentzn
+ * Generated 2026-12-24T15:48:15Z
+ *
+ * Neutral base styles - the elements, from the tokens. Load order:
+ * ../modern-normalize.css, fonts.css, tokens.css, this file, then the page's own.
+ */
+html { background: var(--nd-bg); }
+body {
+    max-width: var(--nd-page-width); margin: 0 auto; padding: var(--nd-pad-page);
+    background: var(--nd-bg); color: var(--nd-fg);
+    font: var(--nd-weight) var(--nd-font-size-web)/var(--nd-line) var(--nd-font-sans);
+}
+h1, h2, h3 { margin: 0 0 var(--nd-gap-small); font-weight: var(--nd-weight-strong); line-height: 1.3; }
+h1 { font-size: var(--nd-font-size-title); }
+h2 { font-size: var(--nd-font-size-large); }
+h3 { font-size: var(--nd-font-size-web); }
+p { max-width: var(--nd-text-width); margin: 0 0 var(--nd-gap); }
+code, kbd, samp, pre { font-family: var(--nd-font-mono); font-size: .9em; }
+pre { margin: 0; padding: var(--nd-gap); overflow-x: auto; background: var(--nd-subtle); border-radius: var(--nd-arc); }
+small, .muted { color: var(--nd-fg-muted); }
+small { font-size: var(--nd-font-size-small); }
+a { color: var(--nd-accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--nd-accent); outline-offset: 2px; }
+
+button, input, select, textarea { line-height: inherit; color: inherit; }
+button {
+    height: var(--nd-control-height); padding: 0 14px; cursor: pointer;
+    border: 1px solid var(--nd-border-control); border-radius: var(--nd-arc); background: var(--nd-surface);
+}
+button:hover { background: var(--nd-subtle); }
+button.primary { background: var(--nd-ink); border-color: var(--nd-ink); color: var(--nd-on-ink); }
+button.primary:hover { opacity: .88; }
+button.quiet { border-color: transparent; background: none; }
+button.quiet:hover { background: var(--nd-subtle); }
+button.danger { color: var(--nd-bad); }
+button:disabled { color: var(--nd-fg-disabled); background: none; border-color: var(--nd-border); cursor: default; }
+
+label { display: block; margin-bottom: var(--nd-gap-tiny); }
+input:not([type="checkbox"], [type="radio"]), select, textarea {
+    width: 100%; min-height: var(--nd-control-height); padding: 0 10px;
+    border: 1px solid var(--nd-border-control); border-radius: var(--nd-arc); background: var(--nd-surface);
+}
+select { padding-left: 6px !important; }
+textarea { padding-block: var(--nd-gap-small); }
+input[type="checkbox"], input[type="radio"] { width: 16px; height: 16px; accent-color: var(--nd-ink); vertical-align: -3px; }
+::placeholder { color: var(--nd-fg-muted); opacity: 1; }
+[aria-invalid="true"] { border-color: var(--nd-bad) !important; }
+.error { color: var(--nd-bad); font-size: var(--nd-font-size-small); }
+
+.card { padding: var(--nd-pad-card); background: var(--nd-surface); border: 1px solid var(--nd-border); border-radius: var(--nd-arc-card); }
+
+table { width: 100%; border-collapse: collapse; }
+th, td { height: var(--nd-row-height); padding: 0 var(--nd-gap); text-align: left; border-bottom: 1px solid var(--nd-border); }
+th { font-weight: var(--nd-weight); font-size: var(--nd-font-size-small); color: var(--nd-fg-muted); }
+tbody tr:last-child td { border-bottom: 0; }
+tbody tr:hover, tr[aria-selected="true"] { background: var(--nd-subtle); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+[role="tablist"] { display: flex; border-bottom: 1px solid var(--nd-border); }
+[role="tab"], [role="tab"]:hover {
+    height: var(--nd-tab-height); padding: 0 var(--nd-gap); margin-bottom: -1px;
+    border: 0; border-bottom: var(--nd-tab-underline) solid transparent; border-radius: 0;
+    background: none; color: var(--nd-fg-muted);
+}
+[role="tab"]:hover { color: var(--nd-fg); }
+[role="tab"][aria-selected="true"] { border-bottom-color: var(--nd-ink); color: var(--nd-fg); }
+
+.status, td code { white-space: nowrap; }
+.status::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--nd-border-control); }
+.status.ok::before { background: var(--nd-ok); }
+.status.warn::before { background: var(--nd-warn); }
+.status.bad::before { background: var(--nd-bad); }
+
+.notice { padding: var(--nd-gap) var(--nd-pad-card); background: var(--nd-surface); border: 1px solid var(--nd-border); border-radius: var(--nd-arc); }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

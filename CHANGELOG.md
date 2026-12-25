@@ -8,6 +8,20 @@ Generated 2026-12-21T20:17:45Z
 `raposza-design` and `raposza-design-maven-plugin` are released together, at
 the same version.
 
+## 0.7.0 - 2026-12-25
+
+* A second, unbranded design in `raposza-design`, for the web and Swing: tokens
+  for light and dark, base styles and Bitstream Vera Sans Mono under
+  `/raposza/neutral/`, `Tokens` and `UiFonts` in `com.raposza.design.neutral`.
+  Its guideline is `GUIDELINE_NEUTRAL.md`.
+* The web files carry one reset, modern-normalize 3.0.1, which a page loads
+  first: `/raposza/modern-normalize.css`. `GUIDELINE.md` sections 2 and 3 say
+  what a page sets after it, so that its column keeps its width and its text
+  its line height.
+* The exporter refuses a target that is not a file by name, where it ended in a
+  NullPointerException.
+* The Raposza design's tokens, fonts, logo and favicon are those of 0.6.1.
+
 ## 0.6.1 - 2026-12-21
 
 * On Maven Central, as is every version from here on, with sources, javadoc

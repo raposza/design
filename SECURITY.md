@@ -5,9 +5,11 @@
 Author Claude/bentzn
 Generated 2026-09-25T09:20:00Z
 
-Reviewed 2026-12-21 for 0.6.1
+Reviewed 2026-12-25 for 0.7.0
 
 Release class: D - see [Publishing security classes](https://github.com/raposza/raposza#publishing-security-classes)
+
+Reviewed 2026-12-21 for 0.6.1
 
 Reviewed 2026-12-21 for 0.6.0
 
@@ -19,7 +21,7 @@ Reviewed 2026-09-26 for 0.4.0
 
 Two artefacts under `com.raposza.design`:
 
-* **`raposza-design`** - a jar of static resources and two classes. It opens
+* **`raposza-design`** - a jar of static resources and four classes. It opens
   no socket, listens on no port and reads nothing outside its
   own jar. `Tokens` parses `tokens.css` from its own classpath at class load.
   `UiFonts` reads the font files from its own classpath and registers them
@@ -30,7 +32,12 @@ Two artefacts under `com.raposza.design`:
   built - as static files under `META-INF/resources/raposza/favicon/`.
   From 0.6.1 the same version also has `raposza-design-<version>-web.jar`,
   classifier `web`: the static web files alone, without the classes and the
-  TTF fonts. It holds nothing that executes.
+  TTF files of Inter and Hack. It holds nothing that executes.
+  From 0.7.0 the jar also holds the neutral design: static web files under
+  `META-INF/resources/raposza/neutral/`, and `Tokens` and `UiFonts` in
+  `com.raposza.design.neutral`, which do what the two classes above do with
+  files of their own. That `UiFonts` also asks the JVM which font families the
+  machine has.
 * **`raposza-design-maven-plugin`** - runs at BUILD time, inside the
   consumer's Maven. It reads the SVG and any font files the consumer's POM
   names, and writes the one file each execution names - a PNG with
@@ -41,12 +48,14 @@ Two artefacts under `com.raposza.design`:
 
 ## The web files
 
-`tokens.css`, `fonts.css`, the fonts and the logo are static files. A
-component that ships the jar serves them from its own classpath under
-`/raposza/`; what serves them, and with what access control, is the
+The style sheets, the fonts and the logo are static files. A component that
+ships the jar serves them from its own classpath under `/raposza/`; what
+serves them, and with what access control, is the
 component's. Nothing in them loads from another host.
 
-The fonts are the upstream releases, unmodified: Inter 4.1 and Hack v3.003.
+The fonts are the upstream releases, unmodified: Inter 4.1, Hack v3.003 and,
+in the neutral design, Bitstream Vera Sans Mono 1.10. So is the reset,
+modern-normalize 3.0.1; a test holds its SHA-256.
 
 ## The exporter's trust boundary
 
@@ -65,7 +74,8 @@ What is limited:
 
 ## How a release is built
 
-Before a release every dependency and plugin, the signing plugin included, is
+SpotBugs analyses the built code of both artefacts in every build, and any
+finding fails it; nothing is excluded. Before a release every dependency and plugin, the signing plugin included, is
 listed with its hash, checked against advisories and approved. The release on
 `github.com/raposza/design` starts `.github/workflows/deploy.yml`: every action
 pinned by commit, one Maven checked against Apache's SHA-512, the tag held

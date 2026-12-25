@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- Copyright (c) 2026 bentzn -->
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- Author Claude/bentzn - Generated 2026-12-24T15:48:15Z - preview, light above dark -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Neutral design - preview</title>
+<link rel="stylesheet" href="src/main/resources/META-INF/resources/raposza/modern-normalize.css">
+<link rel="stylesheet" href="src/main/resources/META-INF/resources/raposza/neutral/fonts.css">
+<link rel="stylesheet" href="src/main/resources/META-INF/resources/raposza/neutral/tokens.css">
+<link rel="stylesheet" href="src/main/resources/META-INF/resources/raposza/neutral/base.css">
+<style>
+body { max-width: none; padding: 0; }
+section { background: var(--nd-bg); color: var(--nd-fg); }
+.page { max-width: var(--nd-page-width); margin: 0 auto; padding: var(--nd-pad-page) var(--nd-pad-page) var(--nd-section); }
+.bar, .row, .head { display: flex; align-items: center; gap: var(--nd-gap-small); }
+.head { justify-content: space-between; margin: var(--nd-pad-page) 0 var(--nd-gap); flex-wrap: wrap; }
+.grow { flex: 1; }
+.wrap { flex-wrap: wrap; gap: var(--nd-gap); margin-top: var(--nd-pad-page); }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--nd-pad-card); align-items: start; margin-top: var(--nd-pad-card); }
+.flush { padding: 0; overflow-x: auto; }
+.field { margin-bottom: var(--nd-gap); }
+.sw i { display: block; width: 68px; height: 32px; margin-bottom: 4px; border: 1px solid var(--nd-border); border-radius: var(--nd-arc); }
+@media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+</style></head><body>
+<section style="color-scheme:light">
+<div class="page">
+<header class="bar"><strong>Inventory</strong><span class="grow"></span><a href="#">Help</a><button class="quiet">Sign out</button></header>
+<div class="head"><div><h1>Stock items</h1><p class="muted">Everything held in the two warehouses, counted this morning.</p></div><div class="row"><button>Export</button><button class="primary">Add item</button></div></div>
+<div role="tablist"><button role="tab" aria-selected="true">Items</button><button role="tab" aria-selected="false">Movements</button><button role="tab" aria-selected="false">Settings</button></div>
+<div class="grid">
+<div class="card flush"><table><thead><tr><th>Item</th><th>Code</th><th>Status</th><th class="num">In stock</th></tr></thead><tbody>
+<tr><td>Copper pipe, 15 mm</td><td><code>CP-015</code></td><td><span class="status ok">Available</span></td><td class="num">1,240</td></tr>
+<tr aria-selected="true"><td>Ball valve, 20 mm</td><td><code>BV-020</code></td><td><span class="status warn">Running low</span></td><td class="num">18</td></tr>
+<tr><td>Pressure gauge</td><td><code>PG-100</code></td><td><span class="status bad">Out of stock</span></td><td class="num">0</td></tr>
+<tr><td>Pipe insulation, 1 m</td><td><code>PI-001</code></td><td><span class="status">Discontinued</span></td><td class="num">306</td></tr>
+</tbody></table></div>
+<form class="card" onsubmit="return false"><h2>Edit item</h2>
+<div class="field"><label>Name</label><input value="Ball valve, 20 mm"></div>
+<div class="field"><label>Warehouse</label><select><option>North</option></select></div>
+<div class="field"><label>Reorder at</label><input value="-5" aria-invalid="true"><span class="error">Enter 0 or more.</span></div>
+<div class="field"><label><input type="checkbox" checked> Tell me when it runs low</label></div>
+<div class="row"><button class="primary">Save</button><button>Cancel</button><span class="grow"></span><button class="quiet danger">Delete</button></div></form>
+</div>
+<div class="row wrap"><span class="sw"><i style="background:var(--nd-bg)"></i><small>bg</small></span><span class="sw"><i style="background:var(--nd-surface)"></i><small>surface</small></span><span class="sw"><i style="background:var(--nd-subtle)"></i><small>subtle</small></span><span class="sw"><i style="background:var(--nd-border)"></i><small>border</small></span><span class="sw"><i style="background:var(--nd-border-control)"></i><small>border-control</small></span><span class="sw"><i style="background:var(--nd-fg-disabled)"></i><small>fg-disabled</small></span><span class="sw"><i style="background:var(--nd-fg-muted)"></i><small>fg-muted</small></span><span class="sw"><i style="background:var(--nd-fg)"></i><small>fg</small></span><span class="sw"><i style="background:var(--nd-ink)"></i><small>ink</small></span><span class="sw"><i style="background:var(--nd-accent)"></i><small>accent</small></span><span class="sw"><i style="background:var(--nd-ok)"></i><small>ok</small></span><span class="sw"><i style="background:var(--nd-warn)"></i><small>warn</small></span><span class="sw"><i style="background:var(--nd-bad)"></i><small>bad</small></span></div>
+</div></section>
+<section style="color-scheme:dark">
+<div class="page">
+<header class="bar"><strong>Inventory</strong><span class="grow"></span><a href="#">Help</a><button class="quiet">Sign out</button></header>
+<div class="head"><div><h1>Stock items</h1><p class="muted">Everything held in the two warehouses, counted this morning.</p></div><div class="row"><button>Export</button><button class="primary">Add item</button></div></div>
+<div role="tablist"><button role="tab" aria-selected="true">Items</button><button role="tab" aria-selected="false">Movements</button><button role="tab" aria-selected="false">Settings</button></div>
+<div class="grid">
+<div class="card flush"><table><thead><tr><th>Item</th><th>Code</th><th>Status</th><th class="num">In stock</th></tr></thead><tbody>
+<tr><td>Copper pipe, 15 mm</td><td><code>CP-015</code></td><td><span class="status ok">Available</span></td><td class="num">1,240</td></tr>
+<tr aria-selected="true"><td>Ball valve, 20 mm</td><td><code>BV-020</code></td><td><span class="status warn">Running low</span></td><td class="num">18</td></tr>
+<tr><td>Pressure gauge</td><td><code>PG-100</code></td><td><span class="status bad">Out of stock</span></td><td class="num">0</td></tr>
+<tr><td>Pipe insulation, 1 m</td><td><code>PI-001</code></td><td><span class="status">Discontinued</span></td><td class="num">306</td></tr>
+</tbody></table></div>
+<form class="card" onsubmit="return false"><h2>Edit item</h2>
+<div class="field"><label>Name</label><input value="Ball valve, 20 mm"></div>
+<div class="field"><label>Warehouse</label><select><option>North</option></select></div>
+<div class="field"><label>Reorder at</label><input value="-5" aria-invalid="true"><span class="error">Enter 0 or more.</span></div>
+<div class="field"><label><input type="checkbox" checked> Tell me when it runs low</label></div>
+<div class="row"><button class="primary">Save</button><button>Cancel</button><span class="grow"></span><button class="quiet danger">Delete</button></div></form>
+</div>
+<div class="row wrap"><span class="sw"><i style="background:var(--nd-bg)"></i><small>bg</small></span><span class="sw"><i style="background:var(--nd-surface)"></i><small>surface</small></span><span class="sw"><i style="background:var(--nd-subtle)"></i><small>subtle</small></span><span class="sw"><i style="background:var(--nd-border)"></i><small>border</small></span><span class="sw"><i style="background:var(--nd-border-control)"></i><small>border-control</small></span><span class="sw"><i style="background:var(--nd-fg-disabled)"></i><small>fg-disabled</small></span><span class="sw"><i style="background:var(--nd-fg-muted)"></i><small>fg-muted</small></span><span class="sw"><i style="background:var(--nd-fg)"></i><small>fg</small></span><span class="sw"><i style="background:var(--nd-ink)"></i><small>ink</small></span><span class="sw"><i style="background:var(--nd-accent)"></i><small>accent</small></span><span class="sw"><i style="background:var(--nd-ok)"></i><small>ok</small></span><span class="sw"><i style="background:var(--nd-warn)"></i><small>warn</small></span><span class="sw"><i style="background:var(--nd-bad)"></i><small>bad</small></span></div>
+</div></section>
+</body></html>

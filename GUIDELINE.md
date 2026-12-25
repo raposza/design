@@ -7,10 +7,14 @@ Generated 2026-09-25T09:10:00Z
 Updated 2026-12-09T11:02:25Z - section 6: the favicon
 Updated 2026-12-16T13:32:08Z - section 3: a web page is one centred column of limited width
 Updated 2026-12-21T20:16:18Z - section 3: body text on the web, tabs, no colours of a product's own; section 6: interface icons
+Updated 2026-12-24T15:47:47Z - section 2: the reset, modern-normalize; section 3: the page rule keeps its width and line height under it
 
 The visual contract for every Raposza user interface - the Swing
 applications, the standalone web components and the Raposza website. The
 values live in this package; this document says how they are used.
+
+The package holds a second design, without a brand:
+`GUIDELINE_NEUTRAL.md`. An interface follows one of the two.
 
 
 ## 1. What is fixed and what is not
@@ -51,6 +55,7 @@ Colours, arcs and spacing come from `com.raposza.design.Tokens`.
 `/raposza/...`, with no code in a Spring Boot component. A page takes:
 
 ```html
+<link rel="stylesheet" href="/raposza/modern-normalize.css">
 <link rel="stylesheet" href="/raposza/fonts.css">
 <link rel="stylesheet" href="/raposza/tokens.css">
 ```
@@ -59,6 +64,19 @@ and uses the custom properties - `var(--rz-accent)`,
 `font-family: var(--rz-font-sans)` - never a colour, font or radius written
 as a literal. A consumer that is not Java takes the same files at BUILD time
 and serves them itself.
+
+**THE RESET IS `modern-normalize` 3.0.1, AND NO OTHER.** It is loaded first and
+used unmodified. It evens out what browsers do differently - box sizing, the
+body margin, the font of form fields and code - and leaves the useful defaults.
+No second reset is added and none is written by hand. It names system fonts,
+so a page sets its own after it:
+
+```css
+body { font-family: var(--rz-font-sans); font-size: var(--rz-font-size-web); }
+code, kbd, samp, pre { font-family: var(--rz-font-mono); }
+```
+
+Swing has no reset.
 
 
 ## 3. Tokens
@@ -168,8 +186,15 @@ wider than `--rz-page-width` and sits in the middle of the window, the page
 padding around it; the background fills the window. A page takes:
 
 ```css
-body { margin: 0 auto; max-width: var(--rz-page-width); padding: var(--rz-pad-page); }
+body {
+    box-sizing: content-box; max-width: var(--rz-page-width);
+    margin: 0 auto; padding: var(--rz-pad-page); line-height: normal;
+}
 ```
+
+The reset makes every box `border-box` and sets a line height of 1.15:
+`content-box` keeps the padding outside the column's width, and `normal` leaves
+the line height to the font. A page may set a line height of its own.
 
 This is a rule for the web. A Swing window is as wide as its user makes it.
 

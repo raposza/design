@@ -15,6 +15,8 @@
   Updated 2026-12-21T21:19:46Z - 0.6.1, released to Maven Central from GitHub:
   the sources, javadoc and publishing plugins in the ordinary build, with the
   dependencies raposza-runtime 0.10.0 forces into them
+  Updated 2026-12-24T16:01:34Z - SpotBugs
+  Updated 2026-12-24T16:03:43Z - 0.7.0
 
   Raposza Design Maven plugin - the SVG to PNG and ICO step every product
   build calls.
@@ -38,7 +40,7 @@
 
     <groupId>com.raposza.design</groupId>
     <artifactId>raposza-design-maven-plugin</artifactId>
-    <version>0.6.1</version>
+    <version>0.7.0</version>
     <packaging>maven-plugin</packaging>
     <name>Raposza Design Maven Plugin</name>
     <description>Renders SVG to PNG and ICO at build time for the Raposza products.</description>
@@ -89,6 +91,7 @@
         <maven.javadoc.version>3.12.0</maven.javadoc.version>
         <maven.gpg.version>3.2.8</maven.gpg.version>
         <central.publishing.version>0.11.0</central.publishing.version>
+        <spotbugs.maven.version>4.10.5.0</spotbugs.maven.version>
     </properties>
 
     <dependencies>
@@ -184,6 +187,30 @@
                 <artifactId>maven-install-plugin</artifactId>
                 <version>${maven.install.version}</version>
             </plugin>
+            <!-- STATIC ANALYSIS of the built code. It fails the build on any
+                 finding at the default threshold and binds to verify, so the
+                 gates and ./test.sh run it. Nothing is excluded. snappy 0.5
+                 over 0.4: GHSA-8wh2-6qhj-h7j9. -->
+            <plugin>
+                <groupId>com.github.spotbugs</groupId>
+                <artifactId>spotbugs-maven-plugin</artifactId>
+                <version>${spotbugs.maven.version}</version>
+                <executions>
+                    <execution>
+                        <id>spotbugs-check</id>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <dependencies>
+                    <dependency>
+                        <groupId>org.iq80.snappy</groupId>
+                        <artifactId>snappy</artifactId>
+                        <version>0.5</version>
+                    </dependency>
+                </dependencies>
+            </plugin>
             <!-- WHAT CENTRAL REQUIRES beside every jar: a sources jar and a
                  javadoc jar. In the ordinary build, so the gates and
                  ./test.sh make the files that get published. The forced
@@ -276,7 +303,7 @@
                     <dependency>
                         <groupId>org.apache.httpcomponents.client5</groupId>
                         <artifactId>httpclient5</artifactId>
-                        <version>5.6.3</version>
+                        <version>5.6.4</version>
                     </dependency>
                     <dependency>
                         <groupId>org.apache.httpcomponents.core5</groupId>

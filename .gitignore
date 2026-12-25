@@ -1,7 +1,35 @@
 # Copyright (c) 2026 bentzn
 # SPDX-License-Identifier: Apache-2.0
 # Author Claude/bentzn
-# Generated 2026-09-26T06:45:00Z
+# Generated 2026-11-24T15:23:46Z
+# Updated 2026-12-25T06:39:21Z - one file for the workspace and the published tree
 #
-# Maven output - the package's and the exporter's. The fonts ARE committed.
+# The fonts ARE committed.
+
+# Maven
 target/
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+dependency-reduced-pom.xml
+.flattened-pom.xml
+
+# Eclipse
+.project
+.classpath
+.settings/
+.factorypath
+
+# IntelliJ, VS Code
+.idea/
+*.iml
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# editors and operating systems
+*~
+*.swp
+.DS_Store

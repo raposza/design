@@ -1,0 +1,74 @@
+/*
+ * Copyright (c) 2026 bentzn
+ * SPDX-License-Identifier: Apache-2.0
+ * Author Claude/bentzn
+ * Generated 2026-12-24T15:48:15Z
+ *
+ * Neutral design tokens - THE ONE SOURCE. com.raposza.design.neutral.Tokens
+ * reads this file at class load, so a value changed here changes the web and
+ * Swing.
+ * One declaration per line, `--nd-<name>: <value>;`, inside the one :root block.
+ * Colours are light-dark(<light>, <dark>): the theme follows the system, and
+ * `color-scheme: light` or `dark` on any element fixes it from there down.
+ * Lengths are px, unscaled - a Swing consumer scales them.
+ */
+:root {
+    color-scheme: light dark;
+
+    /* Greys - no hue. These carry the whole interface */
+    --nd-bg: light-dark(#FAFAFA, #161616);
+    --nd-surface: light-dark(#FFFFFF, #1E1E1E);
+    --nd-subtle: light-dark(#F2F2F2, #292929);
+    --nd-border: light-dark(#E3E3E3, #333333);
+    --nd-border-control: light-dark(#8A8A8A, #7A7A7A);
+    --nd-fg: light-dark(#1C1C1C, #EDEDED);
+    --nd-fg-muted: light-dark(#5C5C5C, #A8A8A8);
+    --nd-fg-disabled: light-dark(#9A9A9A, #6E6E6E);
+
+    /* Ink - the primary button, the selected tab, a ticked box */
+    --nd-ink: light-dark(#262626, #E6E6E6);
+    --nd-on-ink: light-dark(#FFFFFF, #1C1C1C);
+
+    /* The one colour - links and keyboard focus, nothing else */
+    --nd-accent: light-dark(#3A6186, #8FB3D3);
+
+    /* Status - only where something has a status */
+    --nd-ok: light-dark(#3B7350, #86BD9A);
+    --nd-warn: light-dark(#85601A, #D3AE6B);
+    --nd-bad: light-dark(#A33F38, #E0918A);
+
+    /* Type - Arial is the system's own; Liberation Sans, of the same
+       widths, stands in on a Linux machine without it */
+    --nd-font-sans: Arial, "Liberation Sans", Helvetica, sans-serif;
+    --nd-font-mono: "Bitstream Vera Sans Mono", monospace;
+    --nd-font-size: 13px;
+    --nd-font-size-web: 14px;
+    --nd-font-size-small: 12px;
+    --nd-font-size-large: 16px;
+    --nd-font-size-title: 22px;
+    --nd-line: 1.5;
+    --nd-weight: 400;
+    --nd-weight-strong: 700;
+
+    /* Spacing - steps of 4 */
+    --nd-gap-tiny: 4px;
+    --nd-gap-small: 8px;
+    --nd-gap: 12px;
+    --nd-pad-card: 16px;
+    --nd-pad-page: 24px;
+    --nd-section: 40px;
+
+    /* Size */
+    --nd-control-height: 34px;
+    --nd-row-height: 36px;
+    --nd-row-height-compact: 26px;
+    --nd-tab-height: 36px;
+    --nd-tab-underline: 2px;
+    --nd-page-width: 1120px;
+    --nd-text-width: 68ch;
+
+    /* Shape */
+    --nd-arc: 6px;
+    --nd-arc-card: 8px;
+    --nd-arc-check: 4px;
+}
